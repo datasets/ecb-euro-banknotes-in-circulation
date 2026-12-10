@@ -1,0 +1,51 @@
+{
+  "errors": [],
+  "warnings": [],
+  "notes": [],
+  "files": {
+    "data/monthly-denominations.csv": {
+      "path": "data/monthly-denominations.csv",
+      "kind": "csv",
+      "bytes": 49277,
+      "rows": 2086,
+      "header": [
+        "month",
+        "denomination_eur",
+        "value_eur"
+      ],
+      "cols": 3,
+      "headerHash": "1d059953",
+      "violations": {},
+      "latest": "2026-10"
+    },
+    "data/monthly-total.csv": {
+      "path": "data/monthly-total.csv",
+      "kind": "csv",
+      "bytes": 6417,
+      "rows": 298,
+      "header": [
+        "month",
+        "value_eur"
+      ],
+      "cols": 2,
+      "headerHash": "ee95ab3b",
+      "violations": {},
+      "latest": "2026-10"
+    },
+    "data/payment-shares.csv": {
+      "path": "data/payment-shares.csv",
+      "kind": "csv",
+      "bytes": 79,
+      "rows": 5,
+      "header": [
+        "year",
+        "cash_pct",
+        "cards_pct"
+      ],
+      "cols": 3,
+      "headerHash": "594222cc",
+      "violations": {}
+    }
+  },
+  "upkeep": "frozen"
+}

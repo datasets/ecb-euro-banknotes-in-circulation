@@ -1,0 +1,9 @@
+{
+  "contentExclude": [
+    "archive",
+    "scripts",
+    ".github",
+    "PROVENANCE.md",
+    "LICENSE.md"
+  ]
+}

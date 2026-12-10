@@ -1,0 +1,208 @@
+{
+  "name": "ecb-euro-banknotes-in-circulation",
+  "title": "Euro banknotes in circulation, monthly since 2002",
+  "description": "ECB frozen snapshot: month-end nominal euro banknotes outstanding by denomination, January 2002 to October 2026, plus cash and card shares of point-of-sale transactions in five surveys, 2016\u20132026.",
+  "version": "1.0.0",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Original compilation and documentation only; underlying ECB data remain subject to ECB reuse terms"
+    }
+  ],
+  "sourceLicenses": [
+    {
+      "name": "ECB-reuse-terms",
+      "path": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+      "scope": "All underlying ECB observations; not CC-BY-licensed by ECB"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Central Bank, BKN banknote statistics",
+      "path": "https://data-api.ecb.europa.eu/service/data/BKN/M.U2.NC10.B..AS.S.E?startPeriod=2002-01&format=csvdata",
+      "license": "ECB reuse terms: attribution, accuracy and explicit modification notice; additional notice for paid redistribution.",
+      "terms": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+    },
+    {
+      "title": "ECB methodology: banknote and coin circulation",
+      "path": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/banknotes+coins/circulation/html/index.en.html"
+    },
+    {
+      "title": "ECB SPACE 2026, Chart 5a, number of POS payments",
+      "path": "https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html",
+      "chart": "https://www.ecb.europa.eu/stats/ecb_surveys/space/html/space2026/ecb.space2026.en_img8.png",
+      "terms": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "resources": {
+        "monthly-total": {
+          "minRows": 298,
+          "key": "month",
+          "dateField": "month"
+        },
+        "monthly-denominations": {
+          "minRows": 2086,
+          "key": [
+            "month",
+            "denomination_eur"
+          ],
+          "dateField": "month"
+        },
+        "payment-shares": {
+          "minRows": 5,
+          "key": "year"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "monthly-total",
+      "path": "data/monthly-total.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Calendar month, stock measured at month end",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "value_eur",
+            "type": "integer",
+            "description": "Nominal face value in euros; ECB source thousands of euros multiplied by 1,000",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": "month"
+      }
+    },
+    {
+      "name": "monthly-denominations",
+      "path": "data/monthly-denominations.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Calendar month, stock measured at month end",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "denomination_eur",
+            "type": "integer",
+            "description": "Banknote face denomination in euros",
+            "constraints": {
+              "required": true,
+              "enum": [
+                5,
+                10,
+                20,
+                50,
+                100,
+                200,
+                500
+              ]
+            }
+          },
+          {
+            "name": "value_eur",
+            "type": "integer",
+            "description": "Nominal face value in euros; ECB source thousands of euros multiplied by 1,000",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "month",
+          "denomination_eur"
+        ]
+      }
+    },
+    {
+      "name": "payment-shares",
+      "path": "data/payment-shares.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "Cash and card shares of point-of-sale payments by number, as displayed in ECB SPACE 2026 Chart 5a. Cash includes banknotes and coins; other methods omitted.",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "cash_pct",
+            "type": "integer",
+            "description": "Cash share of POS payments by number, percent",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "cards_pct",
+            "type": "integer",
+            "description": "Card share of POS payments by number, percent",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": "year"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "banknotes-outstanding",
+      "title": "Euro banknotes outstanding at month end, nominal euros",
+      "specType": "simple",
+      "resources": [
+        "monthly-total"
+      ],
+      "spec": {
+        "type": "line",
+        "group": "month",
+        "series": [
+          "value_eur"
+        ]
+      }
+    },
+    {
+      "name": "cash-and-card-payment-shares",
+      "title": "Cash and card shares of point-of-sale transactions by number, percent",
+      "specType": "simple",
+      "resources": [
+        "payment-shares"
+      ],
+      "spec": {
+        "type": "lines-and-points",
+        "group": "year",
+        "series": [
+          "cash_pct",
+          "cards_pct"
+        ]
+      }
+    }
+  ]
+}
