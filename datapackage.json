@@ -1,7 +1,7 @@
 {
   "name": "ecb-euro-banknotes-in-circulation",
   "title": "Euro banknotes in circulation, monthly since 2002",
-  "description": "Value of euro banknotes in circulation each month since 2002, by note, plus how often people paid cash or card in shops in five ECB surveys, 2016\u20132026.",
+  "description": "Value of euro banknotes in circulation each month since 2002, by note, plus how often people paid cash or card in shops in five ECB surveys, 2016–2026.",
   "version": "1.0.0",
   "status": "structured",
   "licenses": [
@@ -175,33 +175,170 @@
   "views": [
     {
       "name": "banknotes-outstanding",
-      "title": "Euro banknotes outstanding at month end, nominal euros",
-      "specType": "simple",
+      "title": "Euro banknotes in circulation: €1.6 trillion and still rising",
       "resources": [
         "monthly-total"
       ],
+      "specType": "vega-lite",
       "spec": {
-        "type": "line",
-        "group": "month",
-        "series": [
-          "value_eur"
-        ]
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toDate(datum.month + '-01')",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.value_eur)/1e12",
+            "as": "tn"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "color": "#1d4ed8",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "tickCount": 8,
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "tn",
+            "type": "quantitative",
+            "scale": {
+              "zero": true
+            },
+            "axis": {
+              "title": "€ trillion, month end (not inflation-adjusted)"
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5",
+            "domainColor": "#999999"
+          }
+        }
       }
     },
     {
       "name": "cash-and-card-payment-shares",
-      "title": "Cash and card shares of point-of-sale transactions by number, percent",
-      "specType": "simple",
+      "title": "Cards overtook cash in euro-area shops in 2026",
       "resources": [
         "payment-shares"
       ],
+      "specType": "vega-lite",
       "spec": {
-        "type": "line",
-        "group": "year",
-        "series": [
-          "cash_pct",
-          "cards_pct"
-        ]
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "y"
+          },
+          {
+            "calculate": "toNumber(datum.cash_pct)",
+            "as": "Cash"
+          },
+          {
+            "calculate": "toNumber(datum.cards_pct)",
+            "as": "Cards"
+          },
+          {
+            "fold": [
+              "Cash",
+              "Cards"
+            ],
+            "as": [
+              "method",
+              "share"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "point": true,
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "quantitative",
+            "scale": {
+              "zero": false
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "values": [
+                2016,
+                2019,
+                2022,
+                2024,
+                2026
+              ]
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            },
+            "axis": {
+              "title": "% of payments in shops, by number (ECB surveys)"
+            }
+          },
+          "color": {
+            "field": "method",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Cash",
+                "Cards"
+              ],
+              "range": [
+                "#1d4ed8",
+                "#6b7280"
+              ]
+            },
+            "legend": {
+              "orient": "top-right"
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5",
+            "domainColor": "#999999"
+          }
+        }
       }
     }
   ]
