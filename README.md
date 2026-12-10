@@ -2,7 +2,7 @@ Monthly ECB data on the nominal value of euro banknotes outstanding, from Januar
 
 ## What stands out
 
-Euro banknotes in circulation were worth €1.63 trillion in October 2026, up 26% from December 2019. Yet cash’s share of point-of-sale transactions fell from 72% in 2019 to 44% in the 2026 ECB survey. Banknotes outstanding and payments made measure different things: notes can be saved, held abroad or held by banks, while cash payments also include coins.
+Euro banknotes in circulation were worth €1.6 trillion in October 2026, up 26% from December 2019. Yet cash’s share of point-of-sale transactions fell from 72% in 2019 to 44% in the 2026 ECB survey. Banknotes outstanding and payments made measure different things: notes can be saved, held abroad or held by banks, while cash payments also include coins.
 
 The €50 note accounts for about 48% of the value outstanding in October 2026. October was below the July 2026 high of €1.64 trillion.
 

@@ -1,7 +1,7 @@
 {
   "name": "ecb-euro-banknotes-in-circulation",
   "title": "Euro banknotes in circulation, monthly since 2002",
-  "description": "ECB frozen snapshot: month-end nominal euro banknotes outstanding by denomination, January 2002 to October 2026, plus cash and card shares of point-of-sale transactions in five surveys, 2016\u20132026.",
+  "description": "Value of euro banknotes in circulation each month since 2002, by note, plus how often people paid cash or card in shops in five ECB surveys, 2016\u20132026.",
   "version": "1.0.0",
   "status": "structured",
   "licenses": [
