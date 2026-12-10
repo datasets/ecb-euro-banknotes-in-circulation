@@ -196,7 +196,7 @@
         "payment-shares"
       ],
       "spec": {
-        "type": "lines-and-points",
+        "type": "line",
         "group": "year",
         "series": [
           "cash_pct",
