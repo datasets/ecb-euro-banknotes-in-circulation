@@ -1,7 +1,7 @@
 {
   "name": "ecb-euro-banknotes-in-circulation",
   "title": "Euro banknotes in circulation, monthly since 2002",
-  "description": "Value of euro banknotes in circulation each month since 2002, by note, plus how often people paid cash or card in shops in five ECB surveys, 2016–2026.",
+  "description": "Euro banknotes in circulation were worth €1.6 trillion in October 2026, seven times the €220 billion of January 2002, yet cards overtook cash in euro-area shops in 2026 (45% of payments against 44%). Value of euro banknotes in circulation each month since 2002, by note, plus how often people paid cash or card in shops in five ECB surveys, 2016–2026.",
   "version": "1.0.0",
   "status": "structured",
   "licenses": [
@@ -175,7 +175,7 @@
   "views": [
     {
       "name": "banknotes-outstanding",
-      "title": "Euro banknotes in circulation: €1.6 trillion and still rising",
+      "title": "Euro banknotes in circulation have risen every year, to €1.6 trillion",
       "resources": [
         "monthly-total"
       ],
@@ -196,7 +196,7 @@
         ],
         "mark": {
           "type": "line",
-          "color": "#1d4ed8",
+          "color": "#111827",
           "strokeWidth": 2.5
         },
         "encoding": {
@@ -272,7 +272,6 @@
         ],
         "mark": {
           "type": "line",
-          "point": true,
           "strokeWidth": 2.5
         },
         "encoding": {
@@ -313,12 +312,12 @@
             "title": null,
             "scale": {
               "domain": [
-                "Cash",
-                "Cards"
+                "Cards",
+                "Cash"
               ],
               "range": [
-                "#1d4ed8",
-                "#6b7280"
+                "#111827",
+                "#8b929d"
               ]
             },
             "legend": {

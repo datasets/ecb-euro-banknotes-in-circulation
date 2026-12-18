@@ -1,4 +1,4 @@
-Monthly ECB data on the nominal value of euro banknotes outstanding, from January 2002 to October 2026, with a separate table of cash and card shares of point-of-sale payments in five ECB surveys.
+Euro banknotes in circulation were worth €1.6 trillion in October 2026, seven times the €220 billion of January 2002, yet cards overtook cash in euro-area shops in 2026 (45% of payments against 44%). Monthly ECB data on the nominal value of euro banknotes outstanding, from January 2002 to October 2026, with a separate table of cash and card shares of point-of-sale payments in five ECB surveys.
 
 ## What stands out
 
