@@ -1,17 +1,17 @@
-Euro banknotes in circulation were worth €1.6 trillion in October 2026, seven times the €220 billion of January 2002, yet cards overtook cash in euro-area shops in 2026 (45% of payments against 44%). Monthly ECB data on the nominal value of euro banknotes outstanding, from January 2002 to October 2026, with a separate table of cash and card shares of point-of-sale payments in five ECB surveys.
+Euro banknotes in circulation were worth €1.6 trillion in November 2026, seven times the €220 billion of January 2002, yet cards overtook cash in euro-area shops in 2026 (45% of payments against 44%). Monthly ECB data on the nominal value of euro banknotes outstanding, from January 2002 to November 2026, with a separate table of cash and card shares of point-of-sale payments in five ECB surveys.
 
 ## What stands out
 
-Euro banknotes in circulation were worth €1.6 trillion in October 2026, up 26% from December 2019. Yet cash’s share of point-of-sale transactions fell from 72% in 2019 to 44% in the 2026 ECB survey. Banknotes outstanding and payments made measure different things: notes can be saved, held abroad or held by banks, while cash payments also include coins.
+Euro banknotes in circulation were worth €1.6 trillion in November 2026, the most ever and up 27% from December 2019. Yet cash’s share of point-of-sale transactions fell from 72% in 2019 to 44% in the 2026 ECB survey. Banknotes outstanding and payments made measure different things: notes can be saved, held abroad or held by banks, while cash payments also include coins.
 
-The €50 note accounts for about 48% of the value outstanding in October 2026. October was below the July 2026 high of €1.64 trillion.
+The €50 note accounts for about 48% of the value outstanding in November 2026. Measured from one December to the next, the total has risen every year except 2023, when it dipped 0.3%. None of these figures is adjusted for inflation.
 
 ## Data
 
 | File | Coverage | Measures |
 |---|---|---|
-| `data/monthly-total.csv` | 298 months, January 2002–October 2026 | Month-end value of all euro banknotes, euros |
-| `data/monthly-denominations.csv` | 2,086 rows, seven denominations each month | Month-end value by €5, €10, €20, €50, €100, €200 and €500 denomination, euros |
+| `data/monthly-total.csv` | 299 months, January 2002–November 2026 | Month-end value of all euro banknotes, euros |
+| `data/monthly-denominations.csv` | 2,093 rows, seven denominations each month | Month-end value by €5, €10, €20, €50, €100, €200 and €500 denomination, euros |
 | `data/payment-shares.csv` | 2016, 2019, 2022, 2024, 2026 | Cash and card shares of POS transactions by number, percent |
 
 ## Method and limitations
@@ -20,11 +20,11 @@ Banknote data are ECB BKN series `M.U2.NC10.B.[denomination].AS.S.E`: euro area 
 
 The stock counts euro notes issued less those returned to national central banks. It does not locate the notes, identify their owner or measure how often they are used. It includes notes held outside the euro area and differs from monetary statistics that subtract banks’ vault cash. Coins are excluded from the stock series.
 
-Payment shares are transcribed from Chart 5a in [ECB SPACE 2026](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html). They measure the number of point-of-sale transactions, not the value spent. Cash includes coins; card payments and cash are not exhaustive categories. Other methods are omitted, and the published percentages are rounded. Survey years are not monthly or full-calendar-year measurements. The 2026 survey collected observations in September–November 2025 and March–May 2026. Euro-area membership and survey composition change across waves.
+Payment shares are transcribed from Chart 5a in [ECB SPACE 2026](https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html). They measure the number of point-of-sale transactions, not the value spent. Cash includes coins; card payments and cash are not exhaustive categories. "Cards" means physical cards; mobile payments (9% in 2026) and other methods are omitted, and the published percentages are rounded. Survey years are not monthly or full-calendar-year measurements. The 2026 survey collected observations in September–November 2025 and March–May 2026 (January–May 2026 for the second German round). Euro-area membership and survey composition change across waves.
 
 ## Upkeep and reproduction
 
-This is a frozen snapshot retrieved on 10 December 2026. It is not automatically refreshed. Run `python3 scripts/build.py` to regenerate the CSVs from the archived ECB API response and payment-chart transcription, with no network access. The build checks source units, dimensions, observation counts and every monthly denomination sum. A workflow checks the dataset on push.
+This is a frozen snapshot: banknote figures retrieved on 23 December 2026, payment shares on 10 December 2026. It is not automatically refreshed. Run `python3 scripts/build.py` to regenerate the CSVs from the archived ECB API response and payment-chart transcription, with no network access. The build checks source units, dimensions, observation counts and every monthly denomination sum. A workflow checks the dataset on push.
 
 ## Source and licence
 

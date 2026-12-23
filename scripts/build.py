@@ -6,7 +6,7 @@ from pathlib import Path
 P = Path(__file__).resolve().parents[1]
 DENOM = {"50P0": 5, "10P1": 10, "20P1": 20, "50P1": 50, "10P2": 100, "20P2": 200, "50P2": 500}
 rows = list(csv.DictReader((P / "archive/ecb-bkn.csv").open()))
-assert len(rows) == 2384, "Snapshot row count changed"
+assert len(rows) == 2392, "Snapshot row count changed"
 totals, details = [], []
 for r in rows:
     assert r["FREQ"] == "M" and r["REF_AREA"] == "U2" and r["BKN_ITEM"] == "NC10"
@@ -18,7 +18,7 @@ for r in rows:
         totals.append((r["TIME_PERIOD"], int(value)))
     else:
         details.append((r["TIME_PERIOD"], DENOM[r["BKN_DENOM"]], int(value)))
-assert len(totals) == 298 and len(details) == 2086
+assert len(totals) == 299 and len(details) == 2093
 for month, value in totals:
     assert sum(v for m, d, v in details if m == month) == value, month
 for name, header, values in [
@@ -29,7 +29,7 @@ for name, header, values in [
         w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
         w.writerows(sorted(values))
-print("Built 298 total observations and 2,086 denomination observations; all monthly denomination sums match exactly.")
+print("Built 299 total observations and 2,093 denomination observations; all monthly denomination sums match exactly.")
 
 # Values transcribed from ECB SPACE 2026 Chart 5a, cash and cards only.
 with (P / "archive/ecb-space2026-chart5a-transcription.csv").open() as f:
