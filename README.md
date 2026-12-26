@@ -8,7 +8,7 @@ The €50 note accounts for about 48% of the value outstanding in November 2026.
 
 ## Stories from this data
 
-- [Why isn't cash disappearing?](https://datahub.io/blog/euro-cash): For the first time, cards beat cash in euro-area shops: 45% of payments to 44%.
+- [Why isn't cash disappearing?](https://datahub.io/blog/euro-cash): For the first time, cards beat cash in euro-area shops: 45% of payments to 44%. Yet euro banknotes in circulation, about €1.6 trillion, are a quarter higher than before the pandemic.
 
 ## Data
 
