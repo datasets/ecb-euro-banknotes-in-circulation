@@ -6,6 +6,10 @@ Euro banknotes in circulation were worth €1.6 trillion in November 2026, the m
 
 The €50 note accounts for about 48% of the value outstanding in November 2026. Measured from one December to the next, the total has risen every year except 2023, when it dipped 0.3%. None of these figures is adjusted for inflation.
 
+## Stories from this data
+
+- [Why isn't cash disappearing?](https://datahub.io/blog/euro-cash): For the first time, cards beat cash in euro-area shops: 45% of payments to 44%.
+
 ## Data
 
 | File | Coverage | Measures |
